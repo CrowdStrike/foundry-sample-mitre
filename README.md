@@ -21,6 +21,14 @@ This app provides a filtered dashboard for the existing Falcon console Detection
 
 You can use this app to configure automated and manual actions for specific tactics and techniques.
 
+The app's page shows your detections on the MITRE ATT&CK matrix, grouped by tactic, with a count and trend for each technique:
+
+[![The MITRE ATT&CK matrix page, with detection counts for techniques under Execution, Persistence, Defense Evasion, Credential Access, Discovery, and Command and Control](images/mitre-attack-matrix.png)](images/mitre-attack-matrix.png)
+
+The ransomware remediation wizard sets up the Jira actions that notify IT and IR:
+
+[![The ransomware remediation wizard, with Notify IT and Notify IR not yet configured](images/mitre-configure-wizard.png)](images/mitre-configure-wizard.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).
