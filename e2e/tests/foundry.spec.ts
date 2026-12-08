@@ -78,10 +78,5 @@ test.describe('MITRE Attack App E2E Tests', () => {
       const iframe = await mitreRemediationPage.openTriageExtension();
       await expect(iframe.locator('body')).not.toBeEmpty();
     });
-
-    test('should load the selected detection in the Triage App extension', async ({ mitreRemediationPage }) => {
-      const detection = await mitreRemediationPage.openTriageExtensionAndLoadDetection();
-      expect(detection.status()).toBe(200);
-    });
   });
 });

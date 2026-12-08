@@ -821,7 +821,7 @@ export class MitreChartPage extends BasePage {
    */
   async openNotifyITConfiguration(): Promise<void> {
     const iframe = this.page.frameLocator('iframe[name="portal"]');
-    await iframe.locator('sl-dropdown:has(sl-menu-item[value="configure-jira"]) > sl-button[slot="trigger"]').click();
+    await iframe.locator('sl-dropdown').filter({ hasText: 'Configure Jira actions' }).locator('sl-button').click();
 
     // The menu item stays disabled unless the app can read its collection
     const configureJira = iframe.getByRole('menuitem', { name: 'Configure Jira actions' });
