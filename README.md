@@ -127,6 +127,19 @@ With the following, you should be able to start and develop all the projects und
 3. Concurrently, run `foundry ui run`.
 4. Now, you are ready to test your changes with local code (remember to turn on "development mode").
 
+This is a Yarn workspace with three Vue 3 + Vite packages: the `ui/pages/chart-vue` page (`@mitre/chart-vue`), the `ui/extensions/remediations` extension (`@mitre/remediations`), and the `shared/mitre-vue` code they share (`@mitre/vue-shared`). Run these from the repo root:
+
+```shell
+yarn build      # type-check (vue-tsc) and build the page and extension
+yarn test       # run the Vitest unit tests in all three packages
+yarn lint       # run ESLint in all three packages (yarn lint:fix to fix)
+yarn format     # run Prettier in all three packages
+```
+
+To work on one package, use `yarn workspace`, for example `yarn workspace @mitre/chart-vue start` or `yarn workspace @mitre/vue-shared test:unit`.
+
+The built `ui/pages/chart-vue/dist` and `ui/extensions/remediations/dist` directories are committed, because `manifest.yml` deploys them. Run `yarn build` and commit the result after changing UI code.
+
 ## About this sample app
 
 ### Foundry capabilities used
