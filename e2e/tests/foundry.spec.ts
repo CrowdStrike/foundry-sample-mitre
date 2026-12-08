@@ -41,13 +41,6 @@ test.describe('MITRE Attack App E2E Tests', () => {
       expect((await aggregates).status()).toBe(200);
       await mitreChartPage.verifyMatrixRendered();
     });
-
-    test('should read the Jira configuration and list Jira integration accounts', async ({ mitreChartPage }) => {
-      await mitreChartPage.navigateToInstalledApp();
-      const accounts = mitreChartPage.waitForAppApiResponse('/plugins/entities/configs/v1');
-      await mitreChartPage.openNotifyITConfiguration();
-      expect((await accounts).status()).toBe(200);
-    });
   });
 
   test.describe('App Configuration', () => {

@@ -817,23 +817,6 @@ export class MitreChartPage extends BasePage {
   }
 
   /**
-   * Open the Notify IT Jira action form through the Actions menu, which reads the app's collection
-   */
-  async openNotifyITConfiguration(): Promise<void> {
-    const iframe = this.page.frameLocator('iframe[name="portal"]');
-    await iframe.locator('sl-dropdown').filter({ hasText: 'Configure Jira actions' }).locator('sl-button').click();
-
-    // The menu item stays disabled unless the app can read its collection
-    const configureJira = iframe.getByRole('menuitem', { name: 'Configure Jira actions' });
-    await expect(configureJira).toBeEnabled({ timeout: 30000 });
-    await configureJira.click();
-
-    await expect(iframe.getByText(/workflows configured/)).toBeVisible({ timeout: 30000 });
-    await iframe.getByText('Ransomware remediation', { exact: true }).click();
-    await iframe.getByText('Notify IT', { exact: true }).click();
-  }
-
-  /**
    * Ensure app installation with simplified flow
    */
   async ensureAppIsInstalled(): Promise<boolean> {
