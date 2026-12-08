@@ -34,6 +34,22 @@ test.describe('MITRE Attack App E2E Tests', () => {
     });
   });
 
+  test.describe('Falcon API Access', () => {
+    test('should load alert aggregates into the matrix', async ({ mitreChartPage }) => {
+      const aggregates = mitreChartPage.waitForAppApiResponse('/alerts/aggregates/alerts/v1');
+      await mitreChartPage.navigateToInstalledApp();
+      expect((await aggregates).status()).toBe(200);
+      await mitreChartPage.verifyMatrixRendered();
+    });
+
+    test('should read the Jira configuration and list Jira integration accounts', async ({ mitreChartPage }) => {
+      await mitreChartPage.navigateToInstalledApp();
+      const accounts = mitreChartPage.waitForAppApiResponse('/plugins/entities/configs/v1');
+      await mitreChartPage.openNotifyITConfiguration();
+      expect((await accounts).status()).toBe(200);
+    });
+  });
+
   test.describe('App Configuration', () => {
     test('should access MITRE wizard configuration', async ({ mitreChartPage }) => {
       await mitreChartPage.navigateToInstalledApp();
@@ -61,6 +77,11 @@ test.describe('MITRE Attack App E2E Tests', () => {
     test('should render Triage App extension in Endpoint Detections', async ({ mitreRemediationPage }) => {
       const iframe = await mitreRemediationPage.openTriageExtension();
       await expect(iframe.locator('body')).not.toBeEmpty();
+    });
+
+    test('should load the selected detection in the Triage App extension', async ({ mitreRemediationPage }) => {
+      const detection = await mitreRemediationPage.openTriageExtensionAndLoadDetection();
+      expect(detection.status()).toBe(200);
     });
   });
 });
