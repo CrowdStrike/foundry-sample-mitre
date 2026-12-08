@@ -25,7 +25,7 @@ describe('Unit test - retrieveDetection', () => {
         })
 
         const matrixMap = await retrieveDetection(falconApi, detectionId);
-        expect(postEntitiesAlertsV2Spy).toHaveBeenCalledWith({}, { compositeIds: [detectionId] })
+        expect(postEntitiesAlertsV2Spy).toHaveBeenCalledWith({ composite_ids: [detectionId] })
         expect(matrixMap).toBe(resources[0])
     })
 
