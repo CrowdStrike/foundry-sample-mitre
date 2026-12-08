@@ -20,8 +20,9 @@ export default async function retrieveDetection<T extends DetectionItem>(
     return undefined
   }
 
-  const data = (await falconApi.api.alerts.postEntitiesAlertsV1({} as any, {
-    ids: [detectionId]
+  // The detection socket passes a composite alert ID, which only the v2 endpoint accepts.
+  const data = (await falconApi.api.alerts.postEntitiesAlertsV2({}, {
+    compositeIds: [detectionId]
   })) as ApiResponsePayload<T>
 
   return data?.resources?.[0]
