@@ -1,4 +1,4 @@
-![CrowdStrike Falcon](/images/cs-logo.png?raw=true?raw=true)
+![CrowdStrike Falcon](/images/cs-logo.png?raw=true)
 
 # Security Policy
 
