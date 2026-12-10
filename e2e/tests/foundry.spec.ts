@@ -34,6 +34,15 @@ test.describe('MITRE Attack App E2E Tests', () => {
     });
   });
 
+  test.describe('Falcon API Access', () => {
+    test('should load alert aggregates into the matrix', async ({ mitreChartPage }) => {
+      const aggregates = mitreChartPage.waitForAppApiResponse('/alerts/aggregates/alerts/v1');
+      await mitreChartPage.navigateToInstalledApp();
+      expect((await aggregates).status()).toBe(200);
+      await mitreChartPage.verifyMatrixRendered();
+    });
+  });
+
   test.describe('App Configuration', () => {
     test('should access MITRE wizard configuration', async ({ mitreChartPage }) => {
       await mitreChartPage.navigateToInstalledApp();

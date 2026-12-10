@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Page, Response, expect } from '@playwright/test';
 import { BasePage, RetryHandler } from '@crowdstrike/foundry-playwright';
 
 /**
@@ -794,6 +794,26 @@ export class MitreChartPage extends BasePage {
     
     // If neither data nor "no data" message is found
     throw new Error('Unable to verify detection data state. The app may not have loaded properly or the detection interface is not accessible.');
+  }
+
+  /**
+   * Wait for an API call that the console proxies for this app (it carries the app's ID header)
+   */
+  waitForAppApiResponse(path: string): Promise<Response> {
+    return this.page.waitForResponse(
+      (response) => response.url().includes(path) && !!response.request().headers()['x-cs-app-id'],
+      { timeout: 60000 }
+    );
+  }
+
+  /**
+   * Verify the matrix rendered the alert aggregates: tactic columns, or the empty state when there are no alerts
+   */
+  async verifyMatrixRendered(): Promise<void> {
+    const iframe = this.page.frameLocator('iframe[name="portal"]');
+    await expect(
+      iframe.locator('.tactic').first().or(iframe.getByRole('heading', { name: 'No matching MITRE detections' }))
+    ).toBeVisible({ timeout: 30000 });
   }
 
   /**
