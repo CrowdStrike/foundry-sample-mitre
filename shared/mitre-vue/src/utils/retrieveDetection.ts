@@ -20,9 +20,11 @@ export default async function retrieveDetection<T extends DetectionItem>(
     return undefined
   }
 
-  const data = (await falconApi.api.alerts.postEntitiesAlertsV1({} as any, {
-    ids: [detectionId]
-  })) as ApiResponsePayload<T>
+  // The detection socket passes a composite alert ID. The v2 endpoint reads composite_ids from the
+  // request body, and foundry-js types this body as empty, hence the cast.
+  const data = (await falconApi.api.alerts.postEntitiesAlertsV2({
+    composite_ids: [detectionId]
+  } as any)) as ApiResponsePayload<T>
 
   return data?.resources?.[0]
 }

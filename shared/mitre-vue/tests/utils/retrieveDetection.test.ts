@@ -6,16 +6,16 @@ describe('Unit test - retrieveDetection', () => {
     const falconApi = new FalconApi()
     falconApi.isConnected = true
 
-    const postEntitiesAlertsV1Spy = vi.spyOn(falconApi.api.alerts, 'postEntitiesAlertsV1')
+    const postEntitiesAlertsV2Spy = vi.spyOn(falconApi.api.alerts, 'postEntitiesAlertsV2')
 
     beforeEach(() => {
-        postEntitiesAlertsV1Spy.mockClear()
+        postEntitiesAlertsV2Spy.mockClear()
     })
 
     it('Should retrieve default values successfully', async () => {
         const resources = [ 'test1', 'test2']
         const detectionId = 'detectionId'
-        postEntitiesAlertsV1Spy.mockImplementationOnce((_postBody) => {
+        postEntitiesAlertsV2Spy.mockImplementationOnce((_postBody) => {
             return new Promise((resolve) => {
                 resolve({
                     resources
@@ -25,7 +25,7 @@ describe('Unit test - retrieveDetection', () => {
         })
 
         const matrixMap = await retrieveDetection(falconApi, detectionId);
-        expect(postEntitiesAlertsV1Spy).toHaveBeenCalledWith({}, { ids: [detectionId]})
+        expect(postEntitiesAlertsV2Spy).toHaveBeenCalledWith({ composite_ids: [detectionId] })
         expect(matrixMap).toBe(resources[0])
     })
 
